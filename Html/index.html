@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalayan Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-brand">
+                <h2>☕ Himalayan Cafe</h2>
+            </div>
+
+            <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#reservation" class="btn btn-primary">Reserve</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="overlay">
+                <span class="eyebrow">Authentic Himalayan flavors in every sip</span>
+                <h1>Experience the Taste of the Himalayas</h1>
+                <p>Fresh coffee, authentic Nepali dishes, and a warm mountain-inspired atmosphere for every guest.</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn btn-primary">Explore Menu</a>
+                    <a href="#about" class="btn btn-secondary">Our Story</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-intro">
+            <div class="section-header">
+                <span class="section-label">About Us</span>
+                <h2>Where Himalayan tradition meets modern café culture</h2>
+            </div>
+            <div class="section-content about-grid">
+                <div>
+                    <p>Himalayan Cafe celebrates handcrafted coffee, bold Nepali flavors, and a cozy atmosphere inspired
+                        by mountain hospitality. Every dish is made with care from locally sourced ingredients and
+                        served with a friendly smile.</p>
+                </div>
+                <div class="feature-list">
+                    <div class="feature-item"><span>✔</span>Freshly roasted coffee</div>
+                    <div class="feature-item"><span>✔</span>Authentic Nepali recipes</div>
+                    <div class="feature-item"><span>✔</span>Relaxed mountain-inspired space</div>
+                    <div class="feature-item"><span>✔</span>Daily specials and seasonal menus</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="feature-section">
+            <div class="section-header">
+                <span class="section-label">Why choose us</span>
+                <h2>What makes our cafe special</h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="icon"><i class="fa-solid fa-mug-saucer"></i></div>
+                    <h3>Mountain coffee</h3>
+                    <p>Sip rich, aromatic coffee inspired by Himalayan beans and prepared just how you like it.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="icon"><i class="fa-solid fa-stroopwafel"></i></div>
+                    <h3>Homestyle meals</h3>
+                    <p>Enjoy traditional dishes made from family recipes and served with authentic Nepali spices.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3>Warm hospitality</h3>
+                    <p>Our team welcomes every guest with thoughtful service and a calm, relaxing setting.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="section-header">
+                <span class="section-label">Signature dishes</span>
+                <h2>Our Popular Menu</h2>
+            </div>
+            <div class="cards">
+                <div class="card">
+                    <img src="../Images/himalayan coffe.jpg" alt="Himalayan Coffee">
+                    <h3>☕ Himalayan Coffee</h3>
+                    <p>Rich Himalayan roasted coffee beans brewed into a perfect cup.</p>
+                    <span>Rs. 500</span>
+                </div>
+                <div class="card">
+                    <img src="../Images/momo.jpg" alt="Chicken Momo">
+                    <h3>🥟 Chicken Momo</h3>
+                    <p>Steamed dumplings filled with savory chicken and served with spicy sauce.</p>
+                    <span>Rs. 800</span>
+                </div>
+                <div class="card">
+                    <img src="../Images/thakali khana.jpg" alt="Thakali Set">
+                    <h3>🍛 Thakali Set</h3>
+                    <p>A hearty traditional meal with rice, curry, fresh greens, and pickles.</p>
+                    <span>Rs. 1500</span>
+                </div>
+                <div class="card">
+                    <img src="../Images/ice latte.jpg" alt="Iced Latte">
+                    <h3>🥤 Iced Latte</h3>
+                    <p>Cool and creamy iced latte made with premium espresso and milk.</p>
+                    <span>Rs. 600</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="reservation" class="reservation-section">
+
+            <div class="section-header">
+                <span class="section-label">Reservation</span>
+                <h2>Reserve Your Experience</h2>
+            </div>
+
+            <p>Book your table in just a few seconds.</p>
+
+            <button id="openReservation" class="btn btn-primary">
+                Reserve Now
+            </button>
+
+        </section>
+
+        <!-- Reservation Popup -->
+        <div id="reservationModal" class="modal">
+
+            <div class="modal-content">
+
+                <span class="close-btn">&times;</span>
+
+                <h2>Table Reservation</h2>
+
+                <form id="reservationForm">
+
+                    <input type="text" name="name" placeholder="Full Name" required>
+
+                    <input type="email" name="email" placeholder="Email Address" required>
+
+                    <input type="tel" name="phone" placeholder="Phone Number" required>
+
+                    <input type="number" name="guests" placeholder="Number of Guests" required>
+
+                    <input type="date" name="date" required>
+
+                    <input type="time" name="time" required>
+
+                    <textarea name="request" placeholder="Special Request"></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Confirm Reservation
+                    </button>
+
+                    <p id="reservationMessage" class="form-message"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <section id="testimonials" class="section-intro">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2>What guests say about us</h2>
+            </div>
+            <div class="testimonial-grid">
+                <article class="testimonial-card">
+                    <p class="testimonial-quote">“Amazing food and cozy atmosphere. The Himalayan coffee was the best
+                        I’ve had in Nepal!”</p>
+                    <p class="testimonial-author">— Anjali, Kathmandu</p>
+                </article>
+                <article class="testimonial-card">
+                    <p class="testimonial-quote">“Beautiful interior and friendly staff. Our family loved the momo and
+                        authentic dishes.”</p>
+                    <p class="testimonial-author">— Ramesh, Bhaktapur</p>
+                </article>
+                <article class="testimonial-card">
+                    <p class="testimonial-quote">“Perfect place for a relaxed evening. The playlist and coffee created a
+                        wonderful vibe.”</p>
+                    <p class="testimonial-author">— Maya, Patan</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="extras">
+
+            <div class="music-weather">
+
+                <!-- Spotify -->
+                <div class="music-card">
+
+                    <h3>🎵 Cafe Playlist</h3>
+
+                    <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX4WYpdgoIcn6?theme=0" width="100%"
+                        height="180" frameborder="0"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+                    </iframe>
+
+                </div>
+
+                <!-- Weather -->
+                <div class="weather-card">
+
+                    <h3>📍 Kathmandu, Nepal</h3>
+
+                    <div id="weatherIcon">☀️</div>
+
+                    <h1 id="temp">--°C</h1>
+
+                    <p id="condition">Loading...</p>
+
+                    <div class="weather-details">
+
+                        <div>
+                            <strong>💨 Wind</strong>
+                            <p id="wind">-- km/h</p>
+                        </div>
+
+                        <div>
+                            <strong>🧭 Direction</strong>
+                            <p id="direction">--°</p>
+                        </div>
+
+                    </div>
+
+                    <small id="updated"></small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="contact">
+            <div class="section-header">
+                <span class="section-label">Get in touch</span>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>📍 Visit Himalayan Cafe</h3>
+                    <p><strong>Address:</strong><br>123 Himalayan Street,<br>Kathmandu, Nepal</p>
+                    <p>📞 +977 9812345678</p>
+                    <p>✉️ info@himalayancafe.com</p>
+                    <p>🕒 Mon - Sun: 8:00 AM - 10:00 PM</p>
+                    <div class="social-icons">
+                        <a href="https://facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://x.com/" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://open.spotify.com/" target="_blank"><i class="fa-brands fa-spotify"></i></a>
+                    </div>
+                </div>
+                <div class="map">
+                    <iframe src="https://www.google.com/maps?q=Kathmandu,Nepal&output=embed" width="100%" height="350"
+                        style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Himalayan Cafe | Designed with ❤️</p>
+    </footer>
+
+    <script src="../JavaScript/script.js"></script>
+</body>
+
+</html>
