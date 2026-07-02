@@ -1,6 +1,6 @@
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.querySelector("nav");
-const navLinks = document.querySelectorAll("nav ul li a");
+const navLinks = document.querySelectorAll(".nav-links li a");
 const reservationForm = document.getElementById("reservationForm");
 const reservationMessage = document.getElementById("reservationMessage");
 
@@ -78,17 +78,6 @@ async function getWeather(){
 
 });
 
-    
-    // const url =
-    //     "https://api.open-meteo.com/v1/forecast?latitude=27.7172&longitude=85.3240&current_weather=true&timezone=Asia%2FKathmandu";
-
-    // const response = await fetch(url);
-
-    // const data = await response.json();
-
-    // const weather = data.current_weather || {};
-    // document.getElementById("temperature").innerHTML =
-    //     (weather.temperature ?? "--") + "°C";
 
     let code = weather.weathercode ?? 0;
 
