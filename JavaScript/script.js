@@ -1,193 +1,142 @@
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.querySelector("nav");
 const navLinks = document.querySelectorAll(".nav-links li a");
-const reservationForm = document.getElementById("reservationForm");
-const reservationMessage = document.getElementById("reservationMessage");
-
-menuToggle.addEventListener("click", () => {
-    nav.classList.toggle("open");
-});
-
-if (reservationForm) {
-    reservationForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const formData = new FormData(reservationForm);
-        const name = formData.get("name").trim();
-        const email = formData.get("email").trim();
-        const phone = formData.get("phone").trim();
-        const date = formData.get("date");
-        const time = formData.get("time");
-
-        if (!name || !email || !phone || !date || !time) {
-            reservationMessage.textContent = "Please complete all required fields before sending your request.";
-            reservationMessage.classList.add("error");
-            return;
-        }
-
-        reservationMessage.textContent = `Thanks ${name}! Your request for ${date} at ${time} has been received. We'll confirm availability soon.`;
-        reservationMessage.classList.remove("error");
-        reservationForm.reset();
-
-        setTimeout(() => {
-            modal.style.display = "none";
-            reservationMessage.textContent = "";
-        }, 1500);
-    });
-}
-
-navLinks.forEach(link => {
-    link.addEventListener("click", () => {
-        nav.classList.remove("open");
-    });
-});
 
 const modal = document.getElementById("reservationModal");
 const openBtn = document.getElementById("openReservation");
 const closeBtn = document.querySelector(".close-btn");
 
-openBtn.addEventListener("click", () => {
-    modal.style.display = "flex";
-});
+const reservationForm = document.getElementById("reservationForm");
+const reservationMessage = document.getElementById("reservationMessage");
 
-closeBtn.addEventListener("click", () => {
-    modal.style.display = "none";
-});
+if (menuToggle) {
+    menuToggle.addEventListener("click", () => {
+        if (nav) nav.classList.toggle("open");
+    });
+}
+
+if (reservationForm) {
+    reservationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(reservationForm);
+        const name = (formData.get("name") || "").toString().trim();
+        const email = (formData.get("email") || "").toString().trim();
+        const phone = (formData.get("phone") || "").toString().trim();
+        const date = formData.get("date");
+        const time = formData.get("time");
+
+        if (!name || !email || !phone || !date || !time) {
+            if (reservationMessage) {
+                reservationMessage.textContent = "Please complete all required fields before sending your request.";
+                reservationMessage.classList.add("error");
+            }
+            return;
+        }
+
+        if (reservationMessage) {
+            reservationMessage.textContent = `Thanks ${name}! Your request for ${date} at ${time} has been received. We'll confirm availability soon.`;
+            reservationMessage.classList.remove("error");
+        }
+        reservationForm.reset();
+
+        setTimeout(() => {
+            if (modal) modal.style.display = "none";
+            if (reservationMessage) reservationMessage.textContent = "";
+        }, 1500);
+    });
+}
+
+if (navLinks) {
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            if (nav) nav.classList.remove("open");
+        });
+    });
+}
+
+if (openBtn && modal) {
+    openBtn.addEventListener("click", () => {
+        modal.style.display = "flex";
+    });
+}
+
+if (closeBtn && modal) {
+    closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+    });
+}
 
 window.addEventListener("click", (e) => {
-    if (e.target == modal) {
+    if (modal && e.target === modal) {
         modal.style.display = "none";
     }
 });
 
-async function getWeather(){
+// Weather loader (Open-Meteo)
+const LAT = 34.6456; // Osaka, Tennoji
+const LON = 135.5138;
 
-    // Kathmandu
-    navigator.geolocation.getCurrentPosition(async (position) => {
+const weatherCodes = {
+    0: "☀️ Clear Sky",
+    1: "🌤 Mainly Clear",
+    2: "⛅ Partly Cloudy",
+    3: "☁️ Cloudy",
+    45: "🌫 Fog",
+    48: "🌫 Fog",
+    51: "🌦 Drizzle",
+    53: "🌦 Moderate Drizzle",
+    55: "🌧 Heavy Drizzle",
+    61: "🌦 Light Rain",
+    63: "🌧 Rain",
+    65: "⛈ Heavy Rain",
+    71: "❄️ Light Snow",
+    73: "❄️ Snow",
+    75: "🌨 Heavy Snow",
+    80: "🌦 Rain Showers",
+    81: "🌧 Heavy Showers",
+    82: "⛈ Violent Rain Showers",
+    95: "⛈ Thunderstorm"
+};
 
-    const lat = position.coords.latitude;
-    const lon = position.coords.longitude;
+async function loadWeather() {
+    try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current_weather=true&hourly=relativehumidity_2m&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
 
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m`;
+        const cw = data.current_weather;
+        const humidity = (data.hourly && data.hourly.relativehumidity_2m && cw && data.hourly.time)
+            ? (() => {
+                  const idx = data.hourly.time.indexOf(cw.time);
+                  return idx >= 0 ? data.hourly.relativehumidity_2m[idx] : null;
+              })()
+            : null;
 
-    const response = await fetch(url);
-    const data = await response.json();
+        const locEl = document.getElementById("location");
+        const tempEl = document.getElementById("temperature");
+        const weatherEl = document.getElementById("weather");
+        const windEl = document.getElementById("wind");
+        const humidityEl = document.getElementById("humidity");
+        const lastEl = document.getElementById("lastUpdate");
 
-    document.getElementById("temperature").textContent =
-        `${data.current.temperature_2m}°C`;
-        
-
-});
-
-
-    let code = weather.weathercode ?? 0;
-
-    let text = "Clear";
-    let icon = "☀️";
-
-    if(code >= 1 && code <= 3){
-        text="Cloudy";
-        icon="☁️";
+        if (locEl) locEl.textContent = "📍 Osaka, Tennoji";
+        if (tempEl) tempEl.textContent = cw ? `${cw.temperature}°C` : "--°C";
+        if (weatherEl) weatherEl.textContent = cw ? (weatherCodes[cw.weathercode] || "Unknown") : "Unknown";
+        if (windEl) windEl.textContent = cw ? `${cw.windspeed} km/h` : "-- km/h";
+        if (humidityEl) humidityEl.textContent = humidity != null ? `${humidity}%` : "--%";
+        if (lastEl) lastEl.textContent = cw ? `Updated: ${new Date().toLocaleTimeString()}` : "Unable to load weather.";
+    } catch (err) {
+        console.error("Weather load error:", err);
+        const lastEl = document.getElementById("lastUpdate");
+        if (lastEl) lastEl.textContent = "Unable to load weather.";
     }
-
-    if(code >=45){
-        text="Fog";
-        icon="🌫️";
-    }
-
-    if(code >=51){
-        text="Rain";
-        icon="🌧️";
-    }
-
-    if(code >=80){
-        text="Snow";
-        icon="❄️";
-    }
-
-    document.getElementById("weatherText").innerHTML=text;
-
-    document.querySelector(".weather-icon").innerHTML=icon;
-
 }
 
-getWeather();
-
-// Update every minute
-setInterval(getWeather,60000);
-async function loadWeather(){
-
-    const url =
-    "https://api.open-meteo.com/v1/forecast?latitude=27.7172&longitude=85.3240&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m";
-
-    try{
-
-        const response = await fetch(url);
-
-        const data = await response.json();
-
-        document.getElementById("temp").innerHTML =
-            data.current.temperature_2m + "°C";
-
-        document.getElementById("wind").innerHTML =
-            data.current.wind_speed_10m + " km/h";
-
-        document.getElementById("direction").innerHTML =
-            data.current.wind_direction_10m + "°";
-
-        let code = data.current.weather_code;
-
-        let condition = "Clear Sky";
-        let icon = "☀️";
-
-        if(code >=1 && code <=3){
-            condition="Partly Cloudy";
-            icon="⛅";
-        }
-
-        if(code >=45){
-            condition="Fog";
-            icon="🌫️";
-        }
-
-        if(code >=51){
-            condition="Rain";
-            icon="🌧️";
-        }
-
-        if(code >=71){
-            condition="Snow";
-            icon="❄️";
-        }
-
-        if(code >=95){
-            condition="Thunderstorm";
-            icon="⛈️";
-        }
-
-        document.getElementById("condition").innerHTML = condition;
-        document.getElementById("weatherIcon").innerHTML = icon;
-
-        document.getElementById("updated").innerHTML =
-            "Last updated: " +
-            new Date().toLocaleTimeString();
-
-    }
-    catch(error){
-
-        document.getElementById("condition").innerHTML =
-            "Unable to load weather.";
-
-    }
-
-}
-
+// Initial weather load + periodic refresh
 loadWeather();
-
-// Check for new weather every minute
-setInterval(loadWeather,60000);
+setInterval(loadWeather, 60000);
 
 // Fade animation on scroll
-
 const cards = document.querySelectorAll(".card");
 
 const observer = new IntersectionObserver(entries => {
